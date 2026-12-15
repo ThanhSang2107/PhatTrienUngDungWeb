@@ -1,0 +1,338 @@
+.bookstore-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.store-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.store-header__inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.store-header__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.store-header__summary {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.store-workspace {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.form-panel,
+.table-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(31, 35, 40, 0.04);
+}
+
+.form-panel {
+  position: sticky;
+  top: 24px;
+  padding: 20px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.book-form {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.required-mark {
+  color: var(--error-text);
+}
+
+.form-input {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  transition: border-color 150ms ease;
+}
+
+.form-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.85;
+}
+
+.form-input:hover {
+  border-color: #64748b;
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(20, 83, 45, 0.25);
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-submit:active:not(:disabled) {
+  background-color: var(--accent-active);
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-retry {
+  padding: 7px 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-retry:hover {
+  background-color: var(--bg-subtle);
+}
+
+.feedback {
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 6px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+}
+
+.feedback--error {
+  color: var(--error-text);
+  border-color: var(--error-text);
+}
+
+.feedback--success {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.table-panel {
+  overflow: hidden;
+}
+
+.table-panel__header {
+  padding: 16px 20px;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.table-panel__meta {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.book-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.book-table th,
+.book-table td {
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.book-table th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: var(--bg-surface);
+}
+
+.book-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.book-table tbody tr:hover {
+  background-color: var(--bg-subtle);
+}
+
+.col-index {
+  width: 48px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-title {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.cell-author {
+  color: var(--text-secondary);
+}
+
+.book-table th.col-price,
+.book-table td.col-price {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.col-status {
+  white-space: nowrap;
+}
+
+.status-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.status-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.status-btn--published {
+  color: var(--published-text);
+  background-color: var(--published-bg);
+  border-color: var(--published-bg);
+}
+
+.status-btn--published:hover:not(:disabled) {
+  background-color: var(--published-hover);
+  border-color: var(--published-hover);
+}
+
+.status-btn--draft {
+  color: var(--draft-text);
+  background-color: var(--draft-bg);
+  border-color: var(--draft-bg);
+}
+
+.status-btn--draft:hover:not(:disabled) {
+  background-color: var(--draft-hover);
+  border-color: var(--draft-hover);
+}
+
+.state-box {
+  padding: 36px 24px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.state-box__title {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.state-box__desc {
+  margin: 0 auto 14px;
+  max-width: 42ch;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 860px) {
+  .store-workspace {
+    grid-template-columns: 1fr;
+    padding: 20px 16px 36px;
+  }
+
+  .form-panel {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-input,
+  .btn-submit,
+  .status-btn {
+    transition: none;
+  }
+}

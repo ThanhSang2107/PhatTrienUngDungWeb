@@ -14,7 +14,6 @@ app.use(express.json());
 // Routes
 app.use('/api/notes', noteRoutes);
 
-// Kết nối MongoDB Atlas
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
